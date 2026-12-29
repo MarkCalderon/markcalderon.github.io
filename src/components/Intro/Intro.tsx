@@ -1,15 +1,17 @@
 import { ArrowDown, Mail } from 'lucide-react'
+import HeroPhoto from '@/components/HeroPhoto/HeroPhoto'
 import { Button } from '@/components/ui/button'
 
-function Intro() {
+function Intro({ onContact }: { onContact: (topic: string | null) => void }) {
   return (
-    <section aria-labelledby="intro-title" className="flex flex-col gap-8 pt-10 md:pt-20">
+    <section aria-labelledby="intro-title" className="flex flex-col gap-8 pt-6 md:pt-10">
+      <HeroPhoto className="aspect-3/2 w-full rounded-xl object-cover md:aspect-2/1" />
       <div className="flex flex-col gap-5">
         <h1
           id="intro-title"
-          className="text-4xl font-medium tracking-tight text-balance text-foreground md:text-6xl"
+          className="text-4xl heading text-balance text-foreground md:text-6xl"
         >
-          Senior Frontend Developer
+          Senior Developer
         </h1>
         <p className="max-w-2xl text-lg leading-relaxed text-pretty text-foreground/80 md:text-xl">
           7+ years building SPA to enterprise web applications, with 80+ WordPress custom themes
@@ -23,16 +25,14 @@ function Intro() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button asChild size="lg" className="px-4">
-          <a href="mailto:markcev0@gmail.com">
-            <Mail data-icon="inline-start" />
-            Email me
-          </a>
+        <Button size="lg" className="px-4" onClick={() => onContact(null)}>
+          <Mail data-icon="inline-start" />
+          Email me
         </Button>
         <Button asChild variant="ghost" size="lg" className="px-4">
           <a href="#projects">
             <ArrowDown data-icon="inline-start" />
-            View projects
+            See case studies
           </a>
         </Button>
       </div>

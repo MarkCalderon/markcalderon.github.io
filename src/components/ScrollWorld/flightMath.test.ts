@@ -3,16 +3,15 @@ import {
   buildSpans,
   copyStateAt,
   fogAt,
+  heroStateAt,
   mixHue,
   linger,
   poseAt,
   presentProgress,
   sceneAt,
-  segmentBetween,
-  yearTicks,
   type Pose,
 } from './flightMath'
-import { endYear, firstSentence, startYear } from './scenes'
+import { sceneGroups, scenes, sceneTitle } from './scenes'
 
 const spans = buildSpans([1, 2, 1])
 const poses: Pose[] = [
@@ -20,6 +19,12 @@ const poses: Pose[] = [
   { x: 100, y: 0, z: -1000, yaw: 4 },
   { x: 0, y: 0, z: -2000, yaw: 0 },
 ]
+
+describe('sceneGroups', () => {
+  it('matches the scene order, so every menu item has a stop and every stop a menu item', () => {
+    expect(sceneGroups.map(({ group }) => group)).toEqual([...new Set(scenes.map((scene) => scene.group))])
+  })
+})
 
 describe('buildSpans', () => {
   it('normalizes lengths into back-to-back spans', () => {
@@ -98,49 +103,36 @@ describe('fogAt', () => {
   })
 })
 
-describe('copy helpers', () => {
-  it('takes the first sentence and start year', () => {
-    expect(firstSentence('Built 70+ CMS projects. Promoted within 6 months.')).toBe('Built 70+ CMS projects.')
-    expect(firstSentence('No period here')).toBe('No period here')
-    expect(startYear('Oct 2021 - Jan 2026')).toBe('2021')
-  })
-})
-
-describe('segmentBetween', () => {
-  it('measures and points a line along x and into depth', () => {
-    expect(segmentBetween({ x: 0, y: 0, z: 0 }, { x: 100, y: 0, z: 0 })).toMatchObject({ length: 100, yaw: 0 })
-    const intoDepth = segmentBetween({ x: 0, y: 0, z: 0 }, { x: 0, y: 0, z: -200 })
-    expect(intoDepth.length).toBe(200)
-    expect(intoDepth.yaw).toBeCloseTo(90)
-    expect(intoDepth.mid).toEqual({ x: 0, y: 0, z: -100 })
-  })
-})
-
-describe('yearTicks', () => {
-  it('places every year between anchors, newest first, marking anchors', () => {
-    const ticks = yearTicks([
-      { year: 2026, point: { x: 0, y: 0, z: 0 } },
-      { year: 2022, point: { x: 0, y: 0, z: -400 } },
-      { year: 2021, point: { x: 0, y: 0, z: -500 } },
-    ])
-    expect(ticks.map((tick) => tick.year)).toEqual([2026, 2025, 2024, 2023, 2022, 2021])
-    expect(ticks[1].point.z).toBe(-100)
-    expect(ticks.filter((tick) => tick.isAnchor).map((tick) => tick.year)).toEqual([2026, 2022, 2021])
-  })
-})
-
-describe('endYear', () => {
-  it('reads the end of a period, with Present as the current year', () => {
-    expect(endYear('Oct 2021 - Jan 2026')).toBe('2026')
-    expect(endYear('Feb 2026 - Present')).toBe('Present')
-  })
-})
-
 describe('mixHue', () => {
   it('hits each end exactly and passes through neutral between opposite hues', () => {
     expect(mixHue(0, 180, 0).a).toBeCloseTo(1)
     expect(mixHue(0, 180, 1).a).toBeCloseTo(-1)
     const middle = mixHue(0, 180, 0.5)
     expect(Math.hypot(middle.a, middle.b)).toBeCloseTo(0)
+  })
+})
+
+describe('heroStateAt', () => {
+  it('starts solid and unscaled', () => {
+    expect(heroStateAt(0)).toEqual({ opacity: 1, scale: 1 })
+  })
+
+  it('is gone before the seam with the next scene, and stays gone', () => {
+    expect(heroStateAt(0.4).opacity).toBe(0)
+    expect(heroStateAt(5)).toEqual({ opacity: 0, scale: 1.4 })
+  })
+})
+
+describe('sceneTitle', () => {
+  it('names each case study, and falls back to the section elsewhere', () => {
+    expect(scenes.map(sceneTitle)).toEqual([
+      'Intro',
+      'Barambah Organics',
+      'Pryce Gardens',
+      'University of Creativity',
+      'More client work',
+      'Shipped',
+      'Contact',
+    ])
   })
 })

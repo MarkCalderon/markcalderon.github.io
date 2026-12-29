@@ -3,6 +3,7 @@ import {
   buildSpans,
   copyStateAt,
   fogAt,
+  heroStateAt,
   mixHue,
   poseAt,
   presentProgress,
@@ -16,6 +17,23 @@ const narrowQuery = '(max-width: 767px)'
 
 function scrollRange(root: HTMLElement) {
   return Math.max(1, root.offsetHeight - window.innerHeight)
+}
+
+/** Offset is the step's distance from the current one: negative is past, positive is upcoming. */
+function markStep(element: HTMLElement, offset: number) {
+  switch (Math.sign(offset)) {
+    case -1:
+      element.dataset.state = 'past'
+      element.removeAttribute('aria-current')
+      break
+    case 0:
+      element.dataset.state = 'current'
+      element.setAttribute('aria-current', 'step')
+      break
+    default:
+      element.dataset.state = 'upcoming'
+      element.removeAttribute('aria-current')
+  }
 }
 
 /**
@@ -41,10 +59,11 @@ export function useFlight(rootRef: RefObject<HTMLElement | null>, scenes: Scene[
 
     const camera = root.querySelector<HTMLElement>('[data-world-camera]')
     const sky = root.querySelector<HTMLElement>('[data-world-sky]')
+    const photo = root.querySelector<HTMLElement>('[data-world-photo]')
     const copies = Array.from(root.querySelectorAll<HTMLElement>('[data-scene-copy]'))
     const sceneries = Array.from(root.querySelectorAll<HTMLElement>('[data-scene-scenery]'))
-    const fogged = Array.from(root.querySelectorAll<HTMLElement>('[data-fog-z]'))
     const railItems = Array.from(root.querySelectorAll<HTMLElement>('[data-rail-group]'))
+    const railScenes = Array.from(root.querySelectorAll<HTMLElement>('[data-rail-scene]'))
     const railLabel = root.querySelector<HTMLElement>('[data-rail-label]')
     const groupOrder = sceneGroups.map(({ group }) => group)
     const narrow = window.matchMedia(narrowQuery)
@@ -57,8 +76,16 @@ export function useFlight(rootRef: RefObject<HTMLElement | null>, scenes: Scene[
       const pose = poseAt(progress, spans, poses)
       const { index, local } = sceneAt(progress, spans)
 
+      const { segment, t } = trackAt(progress, spans, scenes.length)
+
+      if (photo) {
+        const state = heroStateAt(segment + t)
+        photo.style.opacity = String(state.opacity)
+        photo.style.transform = `scale(${state.scale})`
+        photo.style.visibility = state.opacity === 0 ? 'hidden' : ''
+      }
+
       if (sky) {
-        const { segment, t } = trackAt(progress, spans, scenes.length)
         const from = scenes[segment].sky
         const to = scenes[Math.min(segment + 1, scenes.length - 1)].sky
         const glowA = mixHue(from[0], to[0], t)
@@ -81,10 +108,6 @@ export function useFlight(rootRef: RefObject<HTMLElement | null>, scenes: Scene[
         }
       })
 
-      fogged.forEach((element) => {
-        element.style.opacity = String(fogAt(pose.z - Number(element.dataset.fogZ)))
-      })
-
       copies.forEach((element, i) => {
         const isActive = i === index
         const state = isActive
@@ -99,21 +122,9 @@ export function useFlight(rootRef: RefObject<HTMLElement | null>, scenes: Scene[
       const group = scenes[index].group
       const activeOrder = groupOrder.indexOf(group)
       railItems.forEach((element) => {
-        const order = groupOrder.findIndex((name) => name === element.dataset.railGroup)
-        switch (Math.sign(order - activeOrder)) {
-          case -1:
-            element.dataset.state = 'past'
-            element.removeAttribute('aria-current')
-            break
-          case 0:
-            element.dataset.state = 'current'
-            element.setAttribute('aria-current', 'step')
-            break
-          default:
-            element.dataset.state = 'upcoming'
-            element.removeAttribute('aria-current')
-        }
+        markStep(element, groupOrder.findIndex((name) => name === element.dataset.railGroup) - activeOrder)
       })
+      railScenes.forEach((element) => markStep(element, Number(element.dataset.railScene) - index))
       const activeLabel = sceneGroups[activeOrder]?.label ?? ''
       if (railLabel && railLabel.textContent !== activeLabel) railLabel.textContent = activeLabel
     }

@@ -22,13 +22,16 @@
 - Team Lead and Front-End Web Developer, Commude Philippines (Oct 2019 to Oct 2021, Metro Manila): 70+ CMS and landing page projects with Commude Japan teams. Promoted within 6 months. MVP (Jan to Apr 2021).
 - ICT Teacher, Seri Mulia Sarjana International School (Jun 2015 to Mar 2019, Brunei): Best Class Teacher of the Month (March 2019), advised Tech Kids (Third Place, 2019) and BICTA Young Developers Award (2016) teams.
 
-## Selected projects
+## Case studies
 
-- [Philippine Adventure Holidays](https://www.philippineadventureholidays.com/): tour reservation platform with package browsing, online booking, and custom itineraries.
-- [Barambah Organics](https://customers.barambahorganics.com.au/): customer portal for an Australian organic dairy brand.
-- [Pryce Gardens](https://prycegardens.com/): lot booking and memorial planning platform for a memorial park group in Mindanao.
-- [University of Creativity](https://uoc.world/): content delivery platform for a Tokyo creative institution.
-- [Ogawa Group](https://www.ogawagroup.co.jp/): WordPress corporate site for a Japanese real estate services group.
+- [Barambah Organics](https://customers.barambahorganics.com.au/), organic dairy, Australia. Before: orders were taken on paper or in store. Now: customers log in, order, and manage their accounts online.
+- [Pryce Gardens](https://prycegardens.com/), memorial parks, Philippines. Before: orders were handled on paper or in house. Now: families browse lots, reserve, and send inquiries online.
+- [University of Creativity](https://uoc.world/), creative institution, Japan. Before: the site ran on WordPress and needed an upgrade. Now: seminars, research, and events run on one custom platform.
+
+## More client work
+
+- [Philippine Adventure Holidays](https://www.philippineadventureholidays.com/): a travel agency's basic landing site, refreshed with online booking.
+- [Ogawa Group](https://www.ogawagroup.co.jp/): corporate WordPress site for a Japanese property services group.
 
 ## Stack
 

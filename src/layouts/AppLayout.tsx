@@ -1,11 +1,15 @@
+import ContactDialog, { type ContactRequest } from '@/components/ContactForm/ContactDialog'
+import { ContactContext } from '@/components/ContactForm/contactContext'
 import PageLoader from '@/components/PageLoader/PageLoader'
 import { Button } from '@/components/ui/button'
 import { Outlet } from '@tanstack/react-router'
 import { FaEnvelope, FaGithub, FaLinkedinIn } from 'react-icons/fa'
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 function AppLayout() {
   const [isPageLoading, setIsPageLoading] = useState(true)
+  const [request, setRequest] = useState<ContactRequest | null>(null)
+  const openContact = useCallback((topic: string | null) => setRequest({ topic }), [])
 
   useEffect(() => {
     let isMounted = true
@@ -35,7 +39,7 @@ function AppLayout() {
   }, [])
 
   return (
-    <>
+    <ContactContext value={openContact}>
       <PageLoader isVisible={isPageLoading} />
       <div className="mx-auto flex min-h-[100dvh] w-full max-w-5xl flex-col px-4 sm:px-6">
         <header className="flex h-16 items-center justify-between gap-4">
@@ -61,29 +65,24 @@ function AppLayout() {
                 <FaGithub />
               </a>
             </Button>
-            <Button asChild variant="ghost" size="icon" className="text-muted-foreground">
-              <a href="mailto:markcev0@gmail.com" aria-label="Email markcev0@gmail.com">
-                <FaEnvelope />
-              </a>
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Email me"
+              onClick={() => openContact(null)}
+              className="text-muted-foreground"
+            >
+              <FaEnvelope />
             </Button>
           </nav>
         </header>
 
-        <main className="flex-1 pb-24 md:pb-32">
+        <main className="flex-1">
           <Outlet />
         </main>
-
-        <footer className="flex flex-col gap-2 border-t border-border py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>Languages: English, Tagalog, Malay</p>
-          <a
-            href="mailto:markcev0@gmail.com"
-            className="w-fit rounded-sm text-foreground underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-          >
-            markcev0@gmail.com
-          </a>
-        </footer>
       </div>
-    </>
+      <ContactDialog request={request} onClose={() => setRequest(null)} />
+    </ContactContext>
   )
 }
 

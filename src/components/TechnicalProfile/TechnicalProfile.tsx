@@ -33,7 +33,7 @@ function TechGroup({ title, items }: TechGroupProps) {
 function TechnicalProfile() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="flex scroll-mt-8 flex-col gap-10">
-      <h2 id="skills-title" className="text-2xl font-medium tracking-tight text-foreground md:text-3xl">
+      <h2 id="skills-title" className="text-2xl heading text-foreground md:text-3xl">
         Technical profile
       </h2>
 

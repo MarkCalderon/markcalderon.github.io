@@ -3,6 +3,7 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
 @import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/newsreader/opsz.css";
 
 @custom-variant dark (@media (prefers-color-scheme: dark));
 
@@ -32,9 +33,9 @@
 
   --popover-foreground: oklch(0.17 0.02 262);
 
-  --primary: oklch(0.52 0.2 262);
+  --primary: oklch(0.55 0.19 33);
 
-  --primary-foreground: oklch(0.99 0.005 262);
+  --primary-foreground: oklch(0.99 0.005 33);
 
   --secondary: oklch(0.965 0.008 262);
 
@@ -46,15 +47,15 @@
 
   --accent-foreground: oklch(0.22 0.02 262);
 
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.5 0.2 8);
 
   --input: oklch(0.915 0.01 262);
 
-  --ring: oklch(0.55 0.2 262);
+  --ring: oklch(0.55 0.19 33);
 
   --chart-1: oklch(0.87 0 0);
 
-  --chart-2: oklch(0.52 0.2 262);
+  --chart-2: oklch(0.55 0.19 33);
 
   --chart-3: oklch(0.439 0 0);
 
@@ -95,7 +96,7 @@ p {
 }
 
 @theme inline {
-  --font-heading: var(--font-sans);
+  --font-heading: 'Newsreader Variable', ui-serif, Georgia, serif;
   --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
@@ -146,32 +147,37 @@ p {
   --card-foreground: oklch(0.97 0.006 262);
   --popover: oklch(0.2 0.02 262);
   --popover-foreground: oklch(0.97 0.006 262);
-  --primary: oklch(0.72 0.15 262);
-  --primary-foreground: oklch(0.16 0.03 262);
+  --primary: oklch(0.75 0.15 36);
+  --primary-foreground: oklch(0.16 0.03 33);
   --secondary: oklch(0.26 0.02 262);
   --secondary-foreground: oklch(0.97 0.006 262);
   --muted: oklch(0.26 0.02 262);
   --muted-foreground: oklch(0.72 0.02 262);
   --accent: oklch(0.27 0.03 262);
   --accent-foreground: oklch(0.97 0.006 262);
-  --destructive: oklch(0.704 0.191 22.216);
+  --destructive: oklch(0.76 0.14 2);
   --border: oklch(0.97 0.01 262 / 11%);
   --input: oklch(0.97 0.01 262 / 16%);
-  --ring: oklch(0.72 0.15 262);
+  --ring: oklch(0.75 0.15 36);
   --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.72 0.15 262);
+  --chart-2: oklch(0.75 0.15 36);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --sidebar: oklch(0.205 0 0);
   --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary: oklch(0.75 0.15 36);
   --sidebar-primary-foreground: oklch(0.985 0 0);
   --sidebar-accent: oklch(0.269 0 0);
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
   }
+}
+
+/* Every title. 450 because Newsreader's thin strokes fade at 400 on dark. */
+@utility heading {
+  @apply font-heading font-[450] tracking-tight;
 }
 
 @layer base {
@@ -259,6 +265,12 @@ p {
   }
 }
 
+/* The page stays put behind an open dialog. */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 /* Scroll world: the camera and scenery need real 3D, which Tailwind utilities do not cover. */
 html:has(.world) {
   overflow-x: clip;
@@ -285,9 +297,33 @@ html:has(.world) {
   transform-style: preserve-3d;
 }
 
-.world-outline {
-  color: transparent;
-  -webkit-text-stroke: 2px color-mix(in oklch, var(--primary) 70%, transparent);
+/* The hero photo fades before it reaches the controls: the progress bar on phones, the side
+   menu from md up. No panel behind them needed. */
+.world-photo {
+  mask-image: linear-gradient(to bottom, transparent, black 2rem 50%, transparent 96%);
+}
+
+@media (min-width: 768px) {
+  .world-photo {
+    mask-image:
+      linear-gradient(to bottom, black 50%, transparent 96%),
+      linear-gradient(to left, transparent 9rem, black 19rem);
+    mask-composite: intersect;
+  }
+}
+
+/* Tablets and small laptops: screenshots run under the side menu, so they fade out the same way. */
+@media (min-width: 768px) and (max-width: 1399px) {
+  .world-stage {
+    mask-image: linear-gradient(to left, transparent 9rem, black 17rem);
+  }
+}
+
+/* From here the menu lists each case study by name, so it needs a wider clear strip. */
+@media (min-width: 1400px) {
+  .world-stage {
+    mask-image: linear-gradient(to left, transparent 11.5rem, black 14rem);
+  }
 }
 
 /* Atmosphere: two soft glows whose colour the flight driver sets per scene as oklab
@@ -300,12 +336,12 @@ html:has(.world) {
   background:
     radial-gradient(
       60% 55% at 78% 22%,
-      oklab(var(--sky-l) calc(var(--sky-a-x, -0.14) * var(--sky-c)) calc(var(--sky-a-y, -0.99) * var(--sky-c)) / var(--sky-alpha)),
+      oklab(var(--sky-l) calc(var(--sky-a-x, 0.82) * var(--sky-c)) calc(var(--sky-a-y, 0.57) * var(--sky-c)) / var(--sky-alpha)),
       transparent 70%
     ),
     radial-gradient(
       55% 50% at 12% 88%,
-      oklab(var(--sky-l) calc(var(--sky-b-x, -0.77) * var(--sky-c)) calc(var(--sky-b-y, -0.64) * var(--sky-c)) / var(--sky-alpha)),
+      oklab(var(--sky-l) calc(var(--sky-b-x, 1) * var(--sky-c)) calc(var(--sky-b-y, -0.09) * var(--sky-c)) / var(--sky-alpha)),
       transparent 70%
     );
 }
