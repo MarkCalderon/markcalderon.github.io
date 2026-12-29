@@ -19,7 +19,7 @@ Each case study: client and industry, headline, Before, Now, "Visit site", "Star
 |---|---|---|---|
 | Barambah Organics, organic dairy, Australia | From paper orders to an online customer portal | Orders were taken on paper or in store. | Customers log in, order, and manage their accounts online. |
 | Pryce Gardens, memorial parks, Philippines | Burial lots, reserved online | Orders were handled on paper or in house. | Families browse lots, reserve, and send inquiries online. |
-| University of Creativity, creative institution, Japan | A platform built around how they publish | The site ran on WordPress and needed an upgrade. | Seminars, research, and events run on one custom platform. |
+| University of Creativity, creative institution, Japan | A platform built around how they publish | News went out in a printed newsletter. | Seminars, research, and events run on one custom platform. |
 
 "More client work", one scene, two links:
 - Philippine Adventure Holidays: a travel agency's basic landing site, refreshed with online booking.

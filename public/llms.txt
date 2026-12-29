@@ -26,7 +26,7 @@
 
 - [Barambah Organics](https://customers.barambahorganics.com.au/), organic dairy, Australia. Before: orders were taken on paper or in store. Now: customers log in, order, and manage their accounts online.
 - [Pryce Gardens](https://prycegardens.com/), memorial parks, Philippines. Before: orders were handled on paper or in house. Now: families browse lots, reserve, and send inquiries online.
-- [University of Creativity](https://uoc.world/), creative institution, Japan. Before: the site ran on WordPress and needed an upgrade. Now: seminars, research, and events run on one custom platform.
+- [University of Creativity](https://uoc.world/), creative institution, Japan. Before: news went out in a printed newsletter. Now: seminars, research, and events run on one custom platform.
 
 ## More client work
 

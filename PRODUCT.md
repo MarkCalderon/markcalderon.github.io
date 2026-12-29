@@ -49,7 +49,7 @@ Visitors arrive from a link (CV, LinkedIn, proposal, email signature), often on 
 - Case study facts confirmed by Mark (Dec 2026):
   - Barambah Organics: moved from paper or in-store orders to an online customer portal.
   - Pryce Gardens: moved from paper or in-house orders to online orders.
-  - University of Creativity: moved from WordPress to a custom content delivery platform.
+  - University of Creativity: moved from a printed newsletter to a custom content delivery platform. No WordPress site before it.
   - Philippine Adventure Holidays: maintenance and refresh of a basic landing site, including online booking.
   - Ogawa Group: no before-state on record, so it stays a link.
 - Stated figures: 7+ years experience, 80+ WordPress projects, 70+ CMS and landing pages at Commude.

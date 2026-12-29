@@ -45,7 +45,7 @@ export const caseStudies: CaseStudy[] = [
     title: 'University of Creativity',
     industry: 'Creative institution, Japan',
     headline: 'A platform built around how they publish',
-    before: 'The site ran on WordPress and needed an upgrade.',
+    before: 'News went out in a printed newsletter.',
     now: 'Seminars, research, and events run on one custom platform.',
     url: 'https://uoc.world/',
     screenshot: imgUoc,
