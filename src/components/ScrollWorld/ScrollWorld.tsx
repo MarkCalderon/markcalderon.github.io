@@ -1,4 +1,4 @@
-import { Fragment, useRef, type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { ArrowDown, Mail, Pause, Play } from 'lucide-react'
 import { FaGithub, FaLinkedinIn } from 'react-icons/fa'
 import ExternalLink from '@/components/ExternalLink/ExternalLink'
@@ -307,7 +307,7 @@ function ScrollWorld({ onContact }: { onContact: (topic: string | null) => void 
 
         <nav aria-label="Sections" className="absolute top-[calc(50%-4.5rem)] right-4 hidden flex-col items-end gap-1 md:flex">
           {sceneGroups.map(({ group, label }) => (
-            <Fragment key={group}>
+            <div key={group} className="flex flex-col items-end gap-1">
               <button
                 type="button"
                 data-rail-group={group}
@@ -344,7 +344,7 @@ function ScrollWorld({ onContact }: { onContact: (topic: string | null) => void 
                   )}
                 </ul>
               )}
-            </Fragment>
+            </div>
           ))}
         </nav>
 
